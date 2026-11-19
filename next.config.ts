@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
       { source: "/b/:id", destination: `${APP}/bahia`, permanent: false },
       { source: "/lista", destination: `${APP}/admin/lista`, permanent: false },
       { source: "/socios", destination: `${APP}/socios`, permanent: false },
+      // La invitación se repartió como /inaguracion1447; con la palabra bien
+      // escrita también llega.
+      { source: "/inauguracion1447", destination: "/inaguracion1447", permanent: false },
     ];
   },
 };

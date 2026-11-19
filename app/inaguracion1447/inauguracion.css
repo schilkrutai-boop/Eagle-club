@@ -1,0 +1,506 @@
+/* ---------- inauguración ----------
+   La invitación tal como se repartió (fondo burdeo muy oscuro, logo dorado,
+   letras blancas espaciadas y líneas rojas finas entre cada parte) sobre el
+   video de la lista de espera. Reusa de globals.css .lp-video, .lp-rise,
+   .lp-kicker, .btn--gold y .fade-in. */
+
+.inv {
+  --inv-bg: #190101;
+  --inv-red: #b8283c;
+  --inv-gold: #c99639;
+  --inv-gold-soft: rgba(201, 150, 57, 0.4);
+  --inv-text: #fffbf7;
+  --inv-dim: rgba(255, 251, 247, 0.74);
+  --inv-faint: rgba(255, 251, 247, 0.5);
+  --inv-line: rgba(255, 251, 247, 0.26);
+
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--inv-bg);
+  color: var(--inv-text);
+  font-family: var(--font-mont), "Helvetica Neue", Arial, sans-serif;
+  overflow-x: clip;
+}
+
+/* El rebote de iOS al tirar la página no muestra el crema del resto del sitio. */
+body:has(.inv) {
+  background: #190101;
+}
+
+/* Fondo fijo: el video no se estira cuando la página es más alta que la pantalla. */
+.inv-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.inv-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 75% at 50% 28%, rgba(25, 1, 1, 0.5) 0%, rgba(25, 1, 1, 0.84) 58%, rgba(25, 1, 1, 0.96) 100%),
+    linear-gradient(180deg, rgba(25, 1, 1, 0.8) 0%, rgba(25, 1, 1, 0.55) 30%, rgba(25, 1, 1, 0.88) 72%, rgba(25, 1, 1, 0.97) 100%);
+}
+
+.inv-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.inv-inner {
+  flex: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(56px, 10vh, 112px) 20px clamp(56px, 9vh, 96px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ---------- la invitación ---------- */
+
+.inv-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(20px, 2.8vw, 32px);
+}
+
+/* Proporciones del logo de la agencia: el isotipo es ~24 % del wordmark. */
+.inv-isotipo {
+  width: clamp(70px, 9vw, 128px);
+  height: auto;
+}
+
+.inv-wordmark {
+  width: clamp(250px, 50vw, 540px);
+  height: auto;
+}
+
+.inv-title {
+  margin-top: clamp(44px, 6.4vw, 72px);
+  font-weight: 300;
+  font-size: clamp(22px, 6.4vw, 50px);
+  line-height: 1.1;
+  letter-spacing: 0.3em;
+  /* el espaciado deja aire después de la última letra: así queda centrado */
+  padding-left: 0.3em;
+  text-transform: uppercase;
+}
+
+.inv-rule {
+  width: clamp(96px, 13vw, 144px);
+  height: 1px;
+  border: 0;
+  margin: clamp(30px, 4.4vw, 46px) auto;
+  background: var(--inv-red);
+}
+
+.inv-lead {
+  max-width: 31em;
+  font-size: clamp(16.5px, 1.9vw, 21px);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.inv-when {
+  margin-top: clamp(26px, 3.6vw, 40px);
+}
+
+.inv-when time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.inv-date {
+  font-size: clamp(19px, 2.5vw, 28px);
+  line-height: 1.3;
+}
+
+.inv-hour {
+  font-size: clamp(16.5px, 1.9vw, 21px);
+  font-weight: 500;
+}
+
+.inv-where {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-style: normal;
+  font-size: clamp(16.5px, 1.9vw, 21px);
+  line-height: 1.5;
+  color: var(--inv-dim);
+}
+
+.inv-venue {
+  margin-bottom: 6px;
+  font-size: clamp(21px, 2.6vw, 29px);
+  font-weight: 500;
+  color: var(--inv-text);
+}
+
+.inv-map {
+  margin-top: 16px;
+  padding: 6px 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--inv-gold);
+  text-decoration: none;
+  border-bottom: 1px solid var(--inv-gold-soft);
+  transition: border-color 0.18s, color 0.18s;
+}
+
+.inv-map:hover {
+  color: #ddb15d;
+  border-bottom-color: #ddb15d;
+}
+
+.inv-hope {
+  font-size: clamp(19px, 2.4vw, 26px);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.inv-valid {
+  margin-top: 10px;
+  font-size: clamp(15px, 1.6vw, 17px);
+  color: var(--inv-dim);
+  text-wrap: balance;
+}
+
+/* ---------- confirmación ---------- */
+
+.inv-rsvp {
+  width: 100%;
+  max-width: 520px;
+  margin-top: clamp(44px, 6.4vw, 72px);
+}
+
+.inv-form,
+.inv-done {
+  text-align: left;
+  border: 1px solid var(--inv-gold-soft);
+  border-radius: 12px;
+  background: rgba(25, 1, 1, 0.66);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  padding: clamp(26px, 4.4vw, 38px) clamp(20px, 4.4vw, 38px);
+}
+
+.inv-form {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.inv-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--inv-gold);
+}
+
+.inv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inv-field label,
+.inv-guest legend {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--inv-faint);
+}
+
+.inv-opt {
+  letter-spacing: 0.1em;
+  text-transform: none;
+  font-weight: 500;
+}
+
+/* 17px: con menos, el iPhone hace zoom al escribir */
+.inv-field input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--inv-line);
+  border-radius: 0;
+  padding: 10px 2px;
+  font-family: inherit;
+  font-size: 17px;
+  color: var(--inv-text);
+  transition: border-color 0.18s;
+}
+
+.inv-field input::placeholder {
+  color: rgba(255, 251, 247, 0.3);
+}
+
+.inv-field input:hover:not(:disabled) {
+  border-bottom-color: rgba(255, 251, 247, 0.46);
+}
+
+.inv-field input:focus {
+  outline: none;
+  border-bottom-color: var(--inv-gold);
+}
+
+.inv-field input:focus-visible {
+  outline: 2px solid var(--inv-gold);
+  outline-offset: 4px;
+}
+
+.inv-field input[aria-invalid="true"] {
+  border-bottom-color: #f0a9ae;
+}
+
+.inv-field input:disabled {
+  opacity: 0.55;
+}
+
+/* casilla «Confirmo mi asistencia» */
+.inv-check {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  font-size: 16.5px;
+  cursor: pointer;
+}
+
+.inv-check input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 1px solid rgba(255, 251, 247, 0.5);
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.inv-check input::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  background: #22190c;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  transform: scale(0);
+  transition: transform 0.12s ease-out;
+}
+
+.inv-check input:checked {
+  background: var(--inv-gold);
+  border-color: var(--inv-gold);
+}
+
+.inv-check input:checked::before {
+  transform: scale(1);
+}
+
+.inv-check input:focus-visible {
+  outline: 2px solid var(--inv-gold);
+  outline-offset: 3px;
+}
+
+.inv-check input[aria-invalid="true"] {
+  border-color: #f0a9ae;
+}
+
+/* ¿con acompañante? Sí / No */
+.inv-guest {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.inv-guest legend {
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+.inv-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.inv-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  border: 1px solid var(--inv-line);
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--inv-dim);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.inv-choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.inv-choice:hover {
+  border-color: rgba(255, 251, 247, 0.46);
+}
+
+.inv-choice.is-on {
+  border-color: var(--inv-gold);
+  background: rgba(201, 150, 57, 0.16);
+  color: var(--inv-text);
+}
+
+.inv-choice:has(input:focus-visible) {
+  outline: 2px solid var(--inv-gold);
+  outline-offset: 2px;
+}
+
+.inv-guest:disabled .inv-choice {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* campo trampa */
+.inv-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.inv-error {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #f4b3b8;
+}
+
+.inv-submit {
+  width: 100%;
+  min-height: 52px;
+}
+
+.inv .btn:focus-visible {
+  outline-color: var(--inv-gold);
+}
+
+.inv-fine {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--inv-faint);
+}
+
+.inv-fine a {
+  color: var(--inv-dim);
+  text-underline-offset: 3px;
+}
+
+.inv-fine a:hover {
+  color: var(--inv-text);
+}
+
+/* gracias */
+.inv-done {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+  align-items: center;
+}
+
+.inv-done-title {
+  margin-top: 4px;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.inv-done-title:focus {
+  outline: none;
+}
+
+.inv-done-text {
+  max-width: 26em;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--inv-dim);
+}
+
+.inv-again {
+  margin-top: 6px;
+  padding: 10px 4px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--inv-gold);
+  cursor: pointer;
+}
+
+.inv-again:hover {
+  color: #ddb15d;
+}
+
+.inv-again:focus-visible {
+  outline: 2px solid var(--inv-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- pie ---------- */
+
+.inv-foot {
+  border-top: 1px solid rgba(255, 251, 247, 0.12);
+}
+
+.inv-foot-row {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 22px clamp(16px, 4vw, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+
+.inv-foot-dim {
+  color: rgba(246, 239, 230, 0.4);
+}
