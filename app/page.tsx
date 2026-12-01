@@ -26,7 +26,7 @@ export const metadata: Metadata = {
         url: "/media/hero-poster.jpg",
         width: 1920,
         height: 1080,
-        alt: "Eagle Club en construcción",
+        alt: "La recepción de Eagle Club",
       },
     ],
   },
