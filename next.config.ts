@@ -2,13 +2,14 @@ import type { NextConfig } from "next";
 
 // El sistema del club vive en su propia aplicación. Estas redirecciones
 // existen porque el demo antiguo vivió en estas rutas: cualquier marcador
-// o QR viejo aterriza en el lugar correcto. Cuando app.eagleclub.cl tenga
-// DNS, basta cambiar APP aquí.
-const APP = "https://eagleclub-erp.vercel.app";
+// o QR viejo aterriza en el lugar correcto.
+const APP = "https://app.eagleclub.cl";
 
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // La portada nueva vivió en /home mientras el equipo la revisaba.
+      { source: "/home", destination: "/", permanent: false },
       { source: "/reservar", destination: `${APP}/reservar`, permanent: false },
       { source: "/demo", destination: `${APP}/reservar`, permanent: false },
       { source: "/admin", destination: `${APP}/admin`, permanent: false },

@@ -163,7 +163,7 @@ export default function SiteHeader() {
             </span>
           </a>
 
-          <a className="site-header-cta" href="/demo">
+          <a className="site-header-cta" href="#reservar">
             Reservar
           </a>
         </div>

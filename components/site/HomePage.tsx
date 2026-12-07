@@ -1,26 +1,18 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import SiteHeader from "@/components/site/SiteHeader";
 import Reveal from "@/components/site/Reveal";
 import Parallax from "@/components/site/Parallax";
 import SiteHeroVideo from "@/components/site/SiteHeroVideo";
-import { montserrat, formata } from "./fonts";
-import "./home.css";
+import ClubForm from "@/components/site/ClubForm";
+import type { Club } from "@/lib/club";
+import { montserrat, formata } from "@/app/home/fonts";
+import "@/app/home/home.css";
 
 import trioExecutive from "@/public/media/site/trio-executive.jpg";
 import clubLocker from "@/public/media/site/club-locker.jpg";
 import clubGlove from "@/public/media/site/club-glove.jpg";
 import clubBay from "@/public/media/site/club-bay.jpg";
 import logoFooter from "@/public/media/site/logo-footer.svg";
-
-// Página nueva según la maqueta de la agencia. Vive en /home para revisión
-// del equipo; la landing "próximamente" de / no se toca hasta el visto bueno.
-export const metadata: Metadata = {
-  title: "Eagle Club — Indoor Golf",
-  description:
-    "El primer club de golf indoor de Chile. Bahías con tecnología Trackman, lounge y hospitalidad premium en Isidora Goyenechea 3000, Las Condes.",
-  robots: { index: false, follow: false }, // preview: quitar al lanzar
-};
 
 // El botón de socio abre un correo al equipo comercial del club.
 const SOCIO_MAILTO =
@@ -35,7 +27,13 @@ const SOCIO_MAILTO =
 const MAPS_URL =
   "https://maps.google.com/?q=Isidora+Goyenechea+3000,+Las+Condes,+Santiago";
 
-export default function HomePage() {
+const RESERVAR_URL = "https://app.eagleclub.cl/reservar";
+
+const clp = (n: number) => "$" + n.toLocaleString("es-CL");
+
+/** La portada (maqueta de la agencia). Los datos del club vienen del sistema: lib/club.ts. */
+export default function HomePage({ club }: { club: Club }) {
+  const { horas, descuento } = club.socios;
   return (
     <div
       id="inicio"
@@ -145,34 +143,54 @@ export default function HomePage() {
           </Reveal>
           <Reveal delay={280}>
             <dl className="site-prices">
-              <p className="site-prices-title">Precio</p>
+              <p className="site-prices-title">Precio por hora</p>
               <div className="site-price-row">
                 <dt>Horario punta</dt>
-                <dd>$70.000</dd>
+                <dd>{clp(club.precios.punta)}</dd>
               </div>
               <div className="site-price-row">
                 <dt>Horario valle</dt>
-                <dd>$50.000</dd>
+                <dd>{clp(club.precios.valle)}</dd>
               </div>
               <div className="site-price-row site-price-row--socios">
                 <dt>Socios</dt>
-                <dd>Gratis</dd>
+                <dd>{horas} horas al mes sin costo</dd>
               </div>
               <p className="site-price-note">
-                Los socios no pagan la bahía: su membresía la incluye.
+                Horario punta: {club.punta}.
+                {descuento > 0 ? " Pasadas sus " + horas + " horas del mes, los socios reservan con " + descuento + " % de descuento." : ""}
               </p>
             </dl>
           </Reveal>
 
           <Reveal>
-            <div className="site-actions">
-              <a className="site-btn" href="https://app.eagleclub.cl/reservar">
-                Reserva tu bahía
-              </a>
-              <a className="site-btn site-btn--ghost" href={SOCIO_MAILTO}>
-                Quiero ser socio
-              </a>
-            </div>
+            {club.reservasWeb ? (
+              <div className="site-actions">
+                <a className="site-btn" href={RESERVAR_URL}>
+                  Reserva tu bahía
+                </a>
+                <a className="site-btn site-btn--ghost" href={SOCIO_MAILTO}>
+                  Quiero ser socio
+                </a>
+              </div>
+            ) : (
+              <div className="site-pronto">
+                <p className="site-prices-title">Muy pronto</p>
+                <p className="site-body">
+                  Las reservas en línea abren pronto. Déjanos tus datos y te
+                  avisamos apenas puedas reservar tu bahía.
+                </p>
+                <ClubForm
+                  boton="Avísame"
+                  gracias="Te avisamos apenas puedas reservar tu bahía en línea."
+                />
+                <p className="site-price-note site-pronto-socios">
+                  ¿Ya eres socio? Reserva desde la app de Eagle Club o en{" "}
+                  <a href="https://app.eagleclub.cl/socios">app.eagleclub.cl/socios</a>.
+                  ¿Quieres serlo? <a href={SOCIO_MAILTO}>Escríbenos</a>.
+                </p>
+              </div>
+            )}
           </Reveal>
 
         </div>
@@ -199,11 +217,7 @@ export default function HomePage() {
               </div>
               <div>
                 <h4>Horario</h4>
-                <p style={{ margin: 0 }}>
-                  Lunes a sábado / 07:00 AM - 10:00 PM
-                  <br />
-                  Domingos y festivos / Cerrado
-                </p>
+                <p style={{ margin: 0, whiteSpace: "pre-line" }}>{club.horario}</p>
               </div>
               <div>
                 <h4>Contacto</h4>

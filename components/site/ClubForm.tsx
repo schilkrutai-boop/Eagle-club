@@ -9,7 +9,13 @@ type Status = "idle" | "sending" | "done";
  * base de posibles clientes — reutilizamos /api/waitlist (misma tabla que la
  * lista de espera del landing, con correo de bienvenida automático).
  */
-export default function ClubForm() {
+export default function ClubForm({
+  boton = "Más información",
+  gracias = "Muy pronto nos comunicaremos contigo con la información de la membresía.",
+}: {
+  boton?: string;
+  gracias?: string;
+}) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -48,8 +54,7 @@ export default function ClubForm() {
       <div className="site-form-done" role="status">
         <p className="site-eyebrow">Recibido</p>
         <p className="site-body" style={{ marginTop: 16 }}>
-          Gracias{firstName ? `, ${firstName}` : ""}. Muy pronto nos
-          comunicaremos contigo con la información de la membresía.
+          Gracias{firstName ? `, ${firstName}` : ""}. {gracias}
         </p>
       </div>
     );
@@ -118,7 +123,7 @@ export default function ClubForm() {
 
       <div style={{ textAlign: "center", marginTop: 48 }}>
         <button type="submit" className="site-btn" disabled={sending}>
-          {sending ? "Enviando…" : "Más información"}
+          {sending ? "Enviando…" : boton}
         </button>
       </div>
     </form>
