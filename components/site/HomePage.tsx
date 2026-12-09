@@ -4,7 +4,9 @@ import Reveal from "@/components/site/Reveal";
 import Parallax from "@/components/site/Parallax";
 import SiteHeroVideo from "@/components/site/SiteHeroVideo";
 import ClubForm from "@/components/site/ClubForm";
+import Partners from "@/components/site/Partners";
 import type { Club } from "@/lib/club";
+import type { Partner } from "@/lib/partners";
 import { montserrat, formata } from "@/app/home/fonts";
 import "@/app/home/home.css";
 
@@ -31,7 +33,7 @@ const RESERVAR_URL = "https://app.eagleclub.cl/reservar";
 const clp = (n: number) => "$" + n.toLocaleString("es-CL");
 
 /** La portada (maqueta de la agencia). Los datos del club vienen del sistema: lib/club.ts. */
-export default function HomePage({ club }: { club: Club }) {
+export default function HomePage({ club, partners = [] }: { club: Club; partners?: Partner[] }) {
   const { horas, descuento } = club.socios;
   return (
     <div
@@ -194,6 +196,9 @@ export default function HomePage({ club }: { club: Club }) {
 
         </div>
       </section>
+
+      {/* ============ PARTNERS · carrusel de logos (solo si hay) ============ */}
+      <Partners partners={partners} />
 
       {/* ============ 3 · UBICACIÓN ============ */}
       <section id="ubicacion" className="site-section">

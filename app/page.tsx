@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import HomePage from "@/components/site/HomePage";
 import { datosDelClub } from "@/lib/club";
+import { partnersDelClub } from "@/lib/partners";
 
 // La portada de eagleclub.cl. Los precios, el horario punta, las horas de los
 // socios, el horario del club y si las visitas pueden reservar se cambian en
 // app.eagleclub.cl › Administración › Ajustes, sin publicar el sitio (lib/club.ts).
+// Los logos del carrusel de partners, en Administración › App de socios (lib/partners.ts).
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
 const TITLE = "Eagle Club — Indoor Golf";
 const DESCRIPTION =
@@ -22,5 +24,6 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 export default async function Page() {
-  return <HomePage club={await datosDelClub()} />;
+  const [club, partners] = await Promise.all([datosDelClub(), partnersDelClub()]);
+  return <HomePage club={club} partners={partners} />;
 }
