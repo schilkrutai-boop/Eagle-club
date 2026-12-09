@@ -14,11 +14,10 @@ import clubGlove from "@/public/media/site/club-glove.jpg";
 import clubBay from "@/public/media/site/club-bay.jpg";
 import logoFooter from "@/public/media/site/logo-footer.svg";
 
-// El botón de socio abre un correo al equipo comercial del club.
+// El botón de socio abre un correo a admin@eagleclub.cl: desde ahí se responde a todos.
 const SOCIO_MAILTO =
-  "mailto:matias@eagleclub.cl" +
-  "?cc=nicolas@eagleclub.cl,sofia@eagleclub.cl" +
-  "&subject=" + encodeURIComponent("Quiero ser socio de Eagle Club") +
+  "mailto:admin@eagleclub.cl" +
+  "?subject=" + encodeURIComponent("Quiero ser socio de Eagle Club") +
   "&body=" +
   encodeURIComponent(
     "Hola,\n\nMe interesa ser socio de Eagle Club y quisiera recibir la información de la Membresía Fundadores.\n\nNombre:\nTeléfono:\n\nGracias."
@@ -222,7 +221,7 @@ export default function HomePage({ club }: { club: Club }) {
               <div>
                 <h4>Contacto</h4>
                 <p style={{ margin: 0 }}>
-                  <a href="mailto:contacto@eagleclub.cl">contacto@eagleclub.cl</a>
+                  <a href="mailto:admin@eagleclub.cl">admin@eagleclub.cl</a>
                   <br />
                   <a
                     href="https://www.instagram.com/eagleclub.cl/"
